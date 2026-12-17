@@ -1,0 +1,222 @@
+/* ============================================
+   CLOTHESLINE GALLERY (varal infinito)
+   ============================================ */
+.gallery-section {
+    background: var(--color-paper);
+    position: relative;
+    overflow: hidden;
+}
+
+.clothesline {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 70px 0 40px;
+    margin-top: 20px;
+    mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+
+/* Rope — curved line across the top using SVG-like gradient */
+.clothesline-rope {
+    position: absolute;
+    top: 48px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(to bottom, #B88E68 0%, #8B6240 50%, #5C3E25 100%);
+    border-radius: 3px;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.25) inset,
+        0 2px 4px rgba(44, 62, 80, 0.25);
+    z-index: 1;
+}
+
+.clothesline-rope::before,
+.clothesline-rope::after {
+    content: '';
+    position: absolute;
+    top: -6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #B88E68, #5C3E25);
+    box-shadow: 0 2px 4px rgba(44, 62, 80, 0.3);
+}
+
+.clothesline-rope::before { left: 8px; }
+.clothesline-rope::after  { right: 8px; }
+
+/* Track that scrolls infinitely */
+.clothesline-track {
+    display: flex;
+    gap: 50px;
+    width: max-content;
+    padding: 0 30px;
+    position: relative;
+    z-index: 2;
+    animation: clotheslineSlide 50s linear infinite;
+}
+
+.clothesline:hover .clothesline-track {
+    animation-play-state: paused;
+}
+
+@keyframes clotheslineSlide {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+/* Each photo polaroid, hanging */
+.hanging-photo {
+    flex: 0 0 auto;
+    width: 240px;
+    position: relative;
+    padding-top: 20px;
+    transform-origin: top center;
+    transform: rotate(calc(var(--rot, 0) * 1deg));
+    transition: transform 0.4s var(--ease);
+    cursor: pointer;
+}
+
+.hanging-photo { --rot: 0; }
+
+.hanging-photo[data-rot="-3"] { --rot: -3; }
+.hanging-photo[data-rot="-2"] { --rot: -2; }
+.hanging-photo[data-rot="2"]  { --rot: 2;  }
+.hanging-photo[data-rot="3"]  { --rot: 3;  }
+
+.hanging-photo:hover {
+    transform: rotate(calc(var(--rot, 0) * 0.3deg)) translateY(-8px);
+    z-index: 10;
+}
+
+/* Clothespin (prendedor de roupa) */
+.peg {
+    position: absolute;
+    top: 0;
+    width: 10px;
+    height: 32px;
+    background: linear-gradient(135deg, #F5C8C8 0%, #D08888 100%);
+    border-radius: 3px;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.4),
+        0 2px 4px rgba(44, 62, 80, 0.25);
+    z-index: 3;
+}
+
+.peg::before {
+    /* metal clip */
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: -1px;
+    right: -1px;
+    height: 2px;
+    background: linear-gradient(to bottom, #888, #555);
+    border-radius: 1px;
+}
+
+.peg.left  { left: 28px; transform: rotate(-4deg); }
+.peg.right { right: 28px; transform: rotate(4deg); }
+
+/* Alternating peg colors */
+.hanging-photo:nth-child(2n) .peg {
+    background: linear-gradient(135deg, #B8D8F0 0%, #7ABCE8 100%);
+}
+.hanging-photo:nth-child(3n) .peg {
+    background: linear-gradient(135deg, #FFE6B0 0%, #E6B98A 100%);
+}
+.hanging-photo:nth-child(4n) .peg {
+    background: linear-gradient(135deg, #F8D8E8 0%, #E89AB8 100%);
+}
+
+/* Photo frame (polaroid) */
+.photo-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: #FFFFFF;
+    padding: 14px 14px 10px;
+    box-shadow:
+        0 10px 24px rgba(44, 62, 80, 0.2),
+        0 2px 6px rgba(44, 62, 80, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+.photo-frame::before {
+    /* subtle paper highlight */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.5), transparent 40%);
+    pointer-events: none;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+}
+
+.photo-caption {
+    text-align: center;
+    font-family: var(--font-script);
+    font-size: 1.3rem;
+    color: #D64B6D;
+    margin-top: 10px;
+    padding: 0 8px;
+    line-height: 1.2;
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 720px) {
+    .hanging-photo { width: 200px; }
+    .clothesline-track { gap: 36px; padding: 0 20px; animation-duration: 40s; }
+    .clothesline { padding: 60px 0 30px; }
+    .clothesline-rope { top: 42px; }
+    .peg { height: 26px; width: 9px; }
+    .peg.left  { left: 24px; }
+    .peg.right { right: 24px; }
+    .photo-caption { font-size: 1.1rem; }
+}
+
+@media (max-width: 480px) {
+    .hanging-photo { width: 170px; }
+    .clothesline-track { gap: 28px; animation-duration: 35s; }
+    .peg { height: 22px; width: 8px; }
+    .peg.left  { left: 20px; }
+    .peg.right { right: 20px; }
+}
+
+/* Gallery Note */
+.gallery-note {
+    text-align: center;
+    margin-top: 50px;
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--color-muted);
+    font-style: italic;
+}
+
+.gallery-love {
+    text-align: center;
+    margin-top: 16px;
+    font-family: var(--font-script);
+    font-size: 2.4rem;
+    color: var(--color-deep-blue);
+    font-weight: 700;
+}
+
+.gallery-love .heart {
+    color: var(--color-rose);
+    display: inline-block;
+    animation: pulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .clothesline-track { animation-duration: 120s; }
+}

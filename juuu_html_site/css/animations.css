@@ -1,0 +1,295 @@
+/* ============================================
+   EXTRA ANIMATIONS — site-wide
+   ============================================ */
+
+/* Alternating slide-in for phrase cards */
+.phrases-grid .reveal:nth-child(3n+1) { transform: translate(-30px, 20px); }
+.phrases-grid .reveal:nth-child(3n+2) { transform: translate(0, 24px); }
+.phrases-grid .reveal:nth-child(3n+3) { transform: translate(30px, 20px); }
+.phrases-grid .reveal.is-visible { transform: translate(0, 0); }
+
+/* Faith section — slide from both sides */
+.faith-image.reveal { transform: translate(-40px, 0); }
+.faith-text.reveal  { transform: translate(40px, 0); }
+.faith-image.reveal.is-visible,
+.faith-text.reveal.is-visible { transform: translate(0, 0); }
+
+/* Teresinha — slide from both sides */
+.therese-image.reveal { transform: translate(-30px, 20px); }
+.therese-phrases .reveal:nth-child(odd)  { transform: translate(30px, 20px); }
+.therese-phrases .reveal:nth-child(even) { transform: translate(40px, 20px); }
+.therese-image.reveal.is-visible,
+.therese-phrases .reveal.is-visible { transform: translate(0, 0); }
+
+/* Ohana card — zoom in */
+.ohana-card.reveal { transform: scale(0.88); }
+.ohana-card.reveal.is-visible { transform: scale(1); }
+
+/* Clothesline — slide from the right */
+.clothesline.reveal { transform: translate(60px, 0); }
+.clothesline.reveal.is-visible { transform: translate(0, 0); }
+
+/* Letter stage — fade up with soft scale */
+.letter-stage.reveal { transform: translate(0, 30px) scale(0.98); }
+.letter-stage.reveal.is-visible { transform: translate(0, 0) scale(1); }
+
+/* Section titles — slow up slide (more drama) */
+.section-title.reveal { transform: translate(0, 36px); }
+.section-subtitle.reveal { transform: translate(0, 20px); transition-delay: 0.1s; }
+.ornament.reveal { transform: translate(0, 16px) scale(0.6); transition-delay: 0.2s; }
+.ornament.reveal.is-visible { transform: translate(0, 0) scale(1); }
+
+/* Closing — fade up gently */
+.closing-content.reveal { transform: translate(0, 40px); }
+.closing-content.reveal.is-visible { transform: translate(0, 0); }
+
+/* ============================================
+   HOVER MICRO-ANIMATIONS
+   ============================================ */
+
+/* Stitch wiggles on hover */
+.stitch-head { cursor: pointer; }
+.stitch-head:hover img,
+.stitch-head:hover svg {
+    animation: stitchWiggle 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+@keyframes stitchWiggle {
+    0%   { transform: rotate(0); }
+    15%  { transform: rotate(-14deg) scale(1.05); }
+    30%  { transform: rotate(12deg) scale(1.05); }
+    45%  { transform: rotate(-10deg); }
+    60%  { transform: rotate(8deg); }
+    75%  { transform: rotate(-4deg); }
+    100% { transform: rotate(0); }
+}
+
+/* Nav items wiggle + heart on hover */
+.nav-links a {
+    position: relative;
+    transition: color var(--t-fast), transform var(--t-fast);
+}
+.nav-links a:hover {
+    transform: translateY(-2px) scale(1.04);
+}
+
+/* Logo (brand) heart beat */
+.nav-brand:hover .scroll-heart {
+    animation: heartBeat 0.9s ease-in-out;
+}
+@keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.3); }
+    30% { transform: scale(0.95); }
+    45% { transform: scale(1.2); }
+    60% { transform: scale(1); }
+}
+
+/* Player button pulses while playing */
+.music-player.is-playing .player-btn {
+    animation: playerPulse 1.6s ease-in-out infinite;
+}
+@keyframes playerPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(201, 162, 115, 0.55);
+    }
+    70% {
+        box-shadow: 0 0 0 14px rgba(201, 162, 115, 0);
+    }
+}
+
+/* (Faith image glow is now handled by the .faith-halo in the niche) */
+
+/* Teresinha card rose scales on hover */
+.therese-card::before {
+    transition: transform 0.4s var(--ease), opacity 0.4s;
+}
+.therese-card:hover::before {
+    transform: translateY(-50%) scale(1.5) rotate(10deg);
+    opacity: 0.6;
+}
+
+/* Hanging photo — heart pops when hovered */
+.hanging-photo { position: relative; }
+.hanging-photo::after {
+    content: '♥';
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 54px;
+    color: rgba(216, 75, 109, 0.95);
+    text-shadow: 0 4px 14px rgba(216, 75, 109, 0.5);
+    pointer-events: none;
+    opacity: 0;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s var(--ease);
+    z-index: 5;
+}
+.hanging-photo:hover::after {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+}
+
+/* Scroll indicator (hero) → smoother float */
+.scroll-indicator { animation: softBounce 2.4s ease-in-out infinite; }
+
+/* Scroll heart bigger beat when full */
+.scroll-heart.is-full { animation: heartBeat 0.9s ease-in-out infinite; }
+
+/* ============================================
+   CURSOR HEART TRAIL
+   ============================================ */
+.cursor-heart {
+    position: fixed;
+    color: rgba(232, 139, 158, 0.85);
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 9999;
+    will-change: transform, opacity;
+    animation: cursorHeart 1.2s ease-out forwards;
+    transform: translate(-50%, -50%);
+    user-select: none;
+}
+.cursor-heart.gold { color: rgba(201, 162, 115, 0.85); }
+.cursor-heart.blue { color: rgba(122, 188, 232, 0.85); }
+
+@keyframes cursorHeart {
+    0%   { opacity: 0.9; transform: translate(-50%, -50%) scale(0.5) rotate(-10deg); }
+    30%  { opacity: 1;   transform: translate(-50%, -80%) scale(1) rotate(5deg); }
+    100% { opacity: 0;   transform: translate(-50%, -180%) scale(0.4) rotate(15deg); }
+}
+
+/* ============================================
+   BALLOONS (closing section)
+   ============================================ */
+.balloons-host {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -140px;
+    width: 42px;
+    height: 54px;
+    border-radius: 50% 50% 50% 50% / 55% 55% 45% 45%;
+    opacity: 0;
+    animation: balloonRise linear infinite;
+    will-change: transform, opacity;
+}
+
+.balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%) rotate(45deg);
+    width: 8px;
+    height: 8px;
+    background: inherit;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    filter: brightness(0.85);
+}
+
+.balloon::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    width: 1px;
+    height: 70px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.05));
+    transform: translateX(-50%);
+}
+
+.balloon.b1 { background: radial-gradient(circle at 30% 25%, #FFC8D0, #E88B9E); }
+.balloon.b2 { background: radial-gradient(circle at 30% 25%, #D5EDF8, #7ABCE8); }
+.balloon.b3 { background: radial-gradient(circle at 30% 25%, #FFE4A8, #E6B98A); }
+.balloon.b4 { background: radial-gradient(circle at 30% 25%, #FFFFFF, #E8D5B9); }
+
+@keyframes balloonRise {
+    0%   { bottom: -140px; opacity: 0; transform: translateX(0); }
+    8%   { opacity: 0.85; }
+    50%  { transform: translateX(22px); }
+    92%  { opacity: 0.85; }
+    100% { bottom: 110vh; opacity: 0; transform: translateX(-22px); }
+}
+
+.closing-section .closing-content { position: relative; z-index: 2; }
+
+/* ============================================
+   ENVELOPE — extra sparkles on hover and open
+   ============================================ */
+.envelope:hover:not(.is-open) .wax-seal {
+    animation: seaBreathe 1.4s ease-in-out infinite;
+}
+@keyframes seaBreathe {
+    0%, 100% { transform: translate(-50%, 50%) rotate(-8deg) scale(1); }
+    50%      { transform: translate(-50%, 50%) rotate(-8deg) scale(1.08); }
+}
+
+/* ============================================
+   SECTION BACKGROUND SOFT MOVEMENT
+   ============================================ */
+@keyframes gradientDrift {
+    0%, 100% { background-position: 0% 50%; }
+    50%      { background-position: 100% 50%; }
+}
+
+.section-alt,
+.closing-section,
+.ohana-section {
+    background-size: 200% 200%;
+    animation: gradientDrift 18s ease-in-out infinite;
+}
+
+/* ============================================
+   TAB-FOCUSED MUSIC NOTE FLOATING
+   ============================================ */
+.music-player.is-playing::before {
+    content: '♪';
+    position: absolute;
+    top: -16px;
+    left: 20px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+    opacity: 0;
+    animation: noteFloat 2.4s ease-in-out infinite;
+}
+
+.music-player.is-playing::after {
+    content: '♫';
+    position: absolute;
+    top: -16px;
+    left: 32px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    opacity: 0;
+    animation: noteFloat 2.4s ease-in-out infinite 1s;
+}
+
+@keyframes noteFloat {
+    0%   { opacity: 0; transform: translateY(10px); }
+    30%  { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-30px) translateX(10px) rotate(15deg); }
+}
+
+/* ============================================
+   REDUCED MOTION — turn things down
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+    .cursor-heart,
+    .balloon,
+    .music-player.is-playing .player-btn,
+    .music-player.is-playing::before,
+    .music-player.is-playing::after,
+    .our-lady-img,
+    .section-alt,
+    .closing-section,
+    .ohana-section {
+        animation: none !important;
+    }
+    .scroll-indicator { animation: none; }
+}

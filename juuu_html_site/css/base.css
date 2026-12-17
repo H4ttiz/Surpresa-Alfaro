@@ -1,0 +1,181 @@
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+:root {
+    --color-cream: #FBF8F3;
+    --color-paper: #FAFAF8;
+    --color-soft-blue: #EAF2F7;
+    --color-sky: #CFE2EC;
+    --color-deep-blue: #3A7BA0;
+    --color-blue: #4A90B8;
+    --color-gold: #C9A273;
+    --color-soft-gold: #D4AF8C;
+    --color-rose: #E8B5B5;
+    --color-ink: #2C3E50;
+    --color-muted: #6B7A8A;
+
+    --font-display: 'Playfair Display', serif;
+    --font-script: 'Dancing Script', cursive;
+    --font-serif: 'Lora', serif;
+    --font-sans: 'Poppins', sans-serif;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+
+    --shadow-sm: 0 2px 8px rgba(74, 144, 184, 0.08);
+    --shadow-md: 0 8px 24px rgba(74, 144, 184, 0.12);
+    --shadow-lg: 0 20px 50px rgba(74, 144, 184, 0.18);
+    --shadow-polaroid: 0 10px 30px rgba(44, 62, 80, 0.18), 0 2px 6px rgba(44, 62, 80, 0.1);
+
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+    --t-fast: 0.2s var(--ease);
+    --t-med: 0.4s var(--ease);
+    --t-slow: 0.7s var(--ease);
+
+    --nav-h: 64px;
+}
+
+/* ============================================
+   RESET
+   ============================================ */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--nav-h);
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    line-height: 1.75;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: inherit;
+}
+
+/* ============================================
+   LAYOUT UTILITIES
+   ============================================ */
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section {
+    padding: 100px 0;
+    position: relative;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 4.6vw, 2.8rem);
+    color: var(--color-deep-blue);
+    text-align: center;
+    margin-bottom: 16px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--color-muted);
+    text-align: center;
+    margin-bottom: 56px;
+    font-style: italic;
+}
+
+.ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 0 auto 50px;
+    color: var(--color-gold);
+}
+
+.ornament::before,
+.ornament::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--color-gold), transparent);
+}
+
+.ornament svg {
+    width: 20px;
+    height: 20px;
+    opacity: 0.85;
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes softBounce {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-8px); }
+}
+
+@keyframes floatParticle {
+    0%   { transform: translateY(0) rotate(0); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.7; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+}
+
+@keyframes petalFall {
+    0%   { transform: translateY(-10vh) translateX(0) rotate(0); opacity: 0; }
+    10%  { opacity: 0.8; }
+    100% { transform: translateY(110vh) translateX(80px) rotate(540deg); opacity: 0; }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.04); }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity var(--t-slow), transform var(--t-slow);
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
