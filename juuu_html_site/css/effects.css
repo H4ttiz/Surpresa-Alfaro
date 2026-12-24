@@ -477,6 +477,41 @@
     animation: floatParticle 14s linear infinite;
 }
 
+.letter-modal-year-badge {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translate(-50%, -14px) scale(0.6);
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-soft-gold) 100%);
+    color: white;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    letter-spacing: 4px;
+    font-weight: 900;
+    padding: 10px 26px;
+    border-radius: 999px;
+    box-shadow:
+        0 10px 30px rgba(201, 162, 115, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.25) inset;
+    z-index: 25;
+    opacity: 0;
+    transition: opacity 0.5s var(--ease) 0.7s, transform 0.55s var(--ease) 0.7s;
+}
+
+.letter-modal.is-open .letter-modal-year-badge {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+}
+
+@media (max-width: 640px) {
+    .letter-modal-year-badge {
+        top: 14px;
+        font-size: 0.78rem;
+        padding: 8px 20px;
+        letter-spacing: 3px;
+    }
+}
+
 .letter-modal-close {
     position: absolute;
     top: 18px;

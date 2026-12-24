@@ -177,6 +177,7 @@
     const modal       = document.getElementById('letter-modal');
     const modalClose  = document.getElementById('letter-modal-close');
     const modalPapers = Array.from(document.querySelectorAll('.letter-modal-paper'));
+    const modalYear   = document.getElementById('letter-modal-year');
     const particles   = modal?.querySelector('.letter-modal-particles');
 
     if (!carousel || !track || !slides.length || !modal) return;
@@ -285,8 +286,9 @@
         envelope?.classList.add('is-open');
         retriggerSparks(envelope);
 
-        // show correct paper
+        // show correct paper + update year badge
         modalPapers.forEach(p => p.classList.toggle('is-visible', p.dataset.letter === year));
+        if (modalYear) modalYear.textContent = year;
 
         spawnModalParticles();
 
