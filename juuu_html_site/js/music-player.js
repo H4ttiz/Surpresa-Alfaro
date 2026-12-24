@@ -48,7 +48,6 @@ class MusicPlayer {
 
         attempt().then(ok => {
             if (ok) return;
-            // Autoplay blocked. Show a small prompt and arm a one-shot gesture.
             this.showPrompt();
             const startOnGesture = () => {
                 attempt();

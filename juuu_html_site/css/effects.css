@@ -290,6 +290,111 @@
     opacity: 1;
 }
 
+/* Year badge inside the paper */
+.letter-year {
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-soft-gold) 100%);
+    color: white;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    padding: 6px 18px;
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(201, 162, 115, 0.35);
+    z-index: 5;
+}
+
+/* Year tag above each envelope */
+.letter-year-tag {
+    display: inline-block;
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    letter-spacing: 4px;
+    color: var(--color-gold);
+    padding: 6px 20px;
+    border: 1px solid rgba(201, 162, 115, 0.5);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.5);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+/* Two envelopes side-by-side on the row */
+.letters-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-top: 10px;
+}
+
+.letters-row .letter-stage {
+    max-width: 100%;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.letters-row .envelope {
+    max-width: 100%;
+    margin: 20px auto 30px;
+}
+
+/* When one letter opens, let it span the whole row below (above the other envelope stays put) */
+.letters-row .letter-reveal {
+    width: 100%;
+}
+
+@media (max-width: 820px) {
+    .letters-row {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+}
+
+/* Tony Stark reference — mil milhões */
+.love-3000 {
+    text-align: center !important;
+    font-family: var(--font-serif) !important;
+    font-size: 1.15rem !important;
+    color: var(--color-deep-blue);
+    margin: 30px 0 !important;
+    padding: 20px 0;
+    border-top: 1px solid rgba(201, 162, 115, 0.3);
+    border-bottom: 1px solid rgba(201, 162, 115, 0.3);
+    position: relative;
+}
+
+.love-highlight {
+    font-family: var(--font-script);
+    font-size: 1.8rem;
+    background: linear-gradient(135deg, #C44D64 0%, #D64B6D 50%, #E8B5B5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+    display: inline-block;
+    padding: 0 6px;
+    animation: lovePulse 2.4s ease-in-out infinite;
+}
+
+@keyframes lovePulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(214, 75, 109, 0)); }
+    50%      { transform: scale(1.06); filter: drop-shadow(0 2px 8px rgba(214, 75, 109, 0.35)); }
+}
+
+@media (max-width: 640px) {
+    .letter-year { font-size: 0.68rem; padding: 5px 14px; letter-spacing: 2px; }
+    .love-highlight { font-size: 1.5rem; }
+}
+
+/* Close button (now inside carousel) */
 .letter-close {
     position: absolute;
     top: 14px;
@@ -333,20 +438,30 @@
 }
 
 .letter-reveal.is-open .letter-content > p { opacity: 1; transform: translateY(0); }
-.letter-reveal.is-open .letter-content > p:nth-child(1) { transition-delay: 1.05s; }
-.letter-reveal.is-open .letter-content > p:nth-child(2) { transition-delay: 1.20s; }
-.letter-reveal.is-open .letter-content > p:nth-child(3) { transition-delay: 1.35s; }
-.letter-reveal.is-open .letter-content > p:nth-child(4) { transition-delay: 1.50s; }
-.letter-reveal.is-open .letter-content > p:nth-child(5) { transition-delay: 1.65s; }
-.letter-reveal.is-open .letter-content > p:nth-child(6) { transition-delay: 1.80s; }
+.letter-reveal.is-open .letter-content > p:nth-child(1)  { transition-delay: 1.05s; }
+.letter-reveal.is-open .letter-content > p:nth-child(2)  { transition-delay: 1.18s; }
+.letter-reveal.is-open .letter-content > p:nth-child(3)  { transition-delay: 1.30s; }
+.letter-reveal.is-open .letter-content > p:nth-child(4)  { transition-delay: 1.42s; }
+.letter-reveal.is-open .letter-content > p:nth-child(5)  { transition-delay: 1.54s; }
+.letter-reveal.is-open .letter-content > p:nth-child(6)  { transition-delay: 1.66s; }
+.letter-reveal.is-open .letter-content > p:nth-child(7)  { transition-delay: 1.78s; }
+.letter-reveal.is-open .letter-content > p:nth-child(8)  { transition-delay: 1.90s; }
+.letter-reveal.is-open .letter-content > p:nth-child(9)  { transition-delay: 2.02s; }
+.letter-reveal.is-open .letter-content > p:nth-child(10) { transition-delay: 2.12s; }
+.letter-reveal.is-open .letter-content > p:nth-child(11) { transition-delay: 2.22s; }
+.letter-reveal.is-open .letter-content > p:nth-child(12) { transition-delay: 2.30s; }
 
 .letter-signature {
     opacity: 0;
     transform: translateY(8px);
-    transition: opacity 0.6s var(--ease) 2.0s, transform 0.6s var(--ease) 2.0s;
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
 
-.letter-reveal.is-open .letter-signature { opacity: 1; transform: translateY(0); }
+.letter-reveal.is-open .letter-signature {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 2.45s;
+}
 
 /* ============================================
    OHANA / STITCH SECTION

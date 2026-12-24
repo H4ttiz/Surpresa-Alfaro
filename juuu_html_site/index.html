@@ -55,7 +55,7 @@
                 <li><a href="#admiration-phrases">Sobre Você</a></li>
                 <li><a href="#letter">Cartinha</a></li>
                 <li><a href="#faith">Nossa Senhora</a></li>
-                <li><a href="#saint-therese">Teresinha</a></li>
+                <li><a href="#saints">Santos</a></li>
                 <li><a href="#ohana">Ohana 💙</a></li>
                 <li><a href="#photo-gallery">Momentos</a></li>
                 <li><a href="#closing-message">Feliz Vida</a></li>
@@ -122,54 +122,124 @@
     <!-- CARTINHA -->
     <section id="letter" class="section letter-section">
         <div class="container">
-            <h2 class="section-title reveal">Uma Cartinha Pra Você</h2>
+            <h2 class="section-title reveal">Cartinhas Pra Você</h2>
+            <p class="section-subtitle reveal">Dois momentos, dois envelopes. Clique no selo pra abrir cada um 🤍</p>
             <div class="ornament reveal" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.5-7-11a4 4 0 017-2.6A4 4 0 0119 10c0 6.5-7 11-7 11z"/></svg>
             </div>
 
-            <div class="letter-stage reveal" id="letter-stage">
-                <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-controls="letter-reveal">
-                    <div class="envelope-body">
-                        <span class="envelope-address">
-                            Para: <em>Juuu</em> 🤍
-                        </span>
+            <div class="letters-row">
+
+                <!-- ENVELOPE 2025 -->
+                <div class="letter-stage reveal" data-letter="2025">
+                    <span class="letter-year-tag">2025</span>
+                    <div class="envelope" role="button" tabindex="0" aria-expanded="false" data-envelope>
+                        <div class="envelope-body">
+                            <span class="envelope-address">
+                                Para: <em>Juuu</em> 🤍
+                            </span>
+                        </div>
+                        <div class="envelope-pocket" aria-hidden="true"></div>
+                        <div class="envelope-flap" aria-hidden="true">
+                            <div class="wax-seal">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 21s-7-4.5-7-11a4 4 0 017-2.6A4 4 0 0119 10c0 6.5-7 11-7 11z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="envelope-burst" aria-hidden="true"></div>
                     </div>
-                    <div class="envelope-pocket" aria-hidden="true"></div>
-                    <div class="envelope-flap" aria-hidden="true">
-                        <div class="wax-seal">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M12 21s-7-4.5-7-11a4 4 0 017-2.6A4 4 0 0119 10c0 6.5-7 11-7 11z"/>
-                            </svg>
+                    <p class="envelope-hint">clique no selo para abrir ✦</p>
+
+                    <div class="letter-reveal" aria-hidden="true" data-letter-reveal>
+                        <div class="letter-paper">
+                            <button class="letter-close" aria-label="Guardar a carta" data-letter-close>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                            <span class="letter-year">2025</span>
+                            <div class="letter-content">
+                                <p>Oiii, Juu! Passei um tempo pensando em como e no que escrever. Primeiro porque sou péssimo me expressando e, segundo, porque é difícil colocar em poucas linhas o quanto você é especial pra mim.</p>
+
+                                <p>Esse ano foi uma verdadeira montanha-russa de emoções e acontecimentos na minha vida, e eu queria que você soubesse o quanto a sua presença fez diferença, mesmo nos dias mais comuns. Seu jeito, sua risada e, principalmente, o brilho do Espírito Santo que você demonstra em cada gesto e ação tornam tudo mais leve e especial.</p>
+
+                                <p>E tem um versículo que sempre me faz lembrar de você: "A beleza não está apenas no que é exterior, mas no coração, em um espírito manso e tranquilo, que é precioso diante de Deus" (1 Pedro 3:3–4). Acho que ele traduz muito bem o que você transmite, sem nem perceber, em quem tem a sorte de conviver com você.</p>
+
+                                <p>Que Deus continue guiando seus passos e que Maria te acompanhe em cada caminho, hoje e sempre. Que a vida seja gentil com você, assim como você é com todos ao seu redor.</p>
+
+                                <p>Você tem uma luz tranquila, que não chama atenção à força, mas que, quando é sentida, não se esquece. E é impossível não sorrir quando lembro de você.</p>
+
+                                <p><strong>Você merece toda a beleza, toda a graça e toda a bênção que este mundo pode oferecer.</strong></p>
+                            </div>
+                            <p class="letter-signature">com carinho 🤍</p>
                         </div>
                     </div>
-                    <div class="envelope-burst" aria-hidden="true"></div>
                 </div>
-                <p class="envelope-hint" id="envelope-hint">clique no selo para abrir ✦</p>
 
-                <div class="letter-reveal" id="letter-reveal" aria-hidden="true">
-                    <div class="letter-paper" id="letter-paper">
-                        <button class="letter-close" id="letter-close" aria-label="Guardar a carta">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <line x1="18" y1="6" x2="6" y2="18"></line>
-                                <line x1="6" y1="6" x2="18" y2="18"></line>
-                            </svg>
-                        </button>
-                        <div class="letter-content">
-                            <p>Oiii, Juu! Passei um tempo pensando em como e no que escrever. Primeiro porque sou péssimo me expressando e, segundo, porque é difícil colocar em poucas linhas o quanto você é especial pra mim.</p>
-
-                            <p>Esse ano foi uma verdadeira montanha-russa de emoções e acontecimentos na minha vida, e eu queria que você soubesse o quanto a sua presença fez diferença, mesmo nos dias mais comuns. Seu jeito, sua risada e, principalmente, o brilho do Espírito Santo que você demonstra em cada gesto e ação tornam tudo mais leve e especial.</p>
-
-                            <p>E tem um versículo que sempre me faz lembrar de você: "A beleza não está apenas no que é exterior, mas no coração, em um espírito manso e tranquilo, que é precioso diante de Deus" (1 Pedro 3:3–4). Acho que ele traduz muito bem o que você transmite, sem nem perceber, em quem tem a sorte de conviver com você.</p>
-
-                            <p>Que Deus continue guiando seus passos e que Maria te acompanhe em cada caminho, hoje e sempre. Que a vida seja gentil com você, assim como você é com todos ao seu redor.</p>
-
-                            <p>Você tem uma luz tranquila, que não chama atenção à força, mas que, quando é sentida, não se esquece. E é impossível não sorrir quando lembro de você.</p>
-
-                            <p><strong>Você merece toda a beleza, toda a graça e toda a bênção que este mundo pode oferecer.</strong></p>
+                <!-- ENVELOPE 2026 -->
+                <div class="letter-stage reveal" data-letter="2026">
+                    <span class="letter-year-tag">2026</span>
+                    <div class="envelope" role="button" tabindex="0" aria-expanded="false" data-envelope>
+                        <div class="envelope-body">
+                            <span class="envelope-address">
+                                Para: <em>Juuu</em> 🤍
+                            </span>
                         </div>
-                        <p class="letter-signature">com carinho 🤍</p>
+                        <div class="envelope-pocket" aria-hidden="true"></div>
+                        <div class="envelope-flap" aria-hidden="true">
+                            <div class="wax-seal">
+                                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M12 21s-7-4.5-7-11a4 4 0 017-2.6A4 4 0 0119 10c0 6.5-7 11-7 11z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="envelope-burst" aria-hidden="true"></div>
+                    </div>
+                    <p class="envelope-hint">clique no selo para abrir ✦</p>
+
+                    <div class="letter-reveal" aria-hidden="true" data-letter-reveal>
+                        <div class="letter-paper">
+                            <button class="letter-close" aria-label="Guardar a carta" data-letter-close>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                                </svg>
+                            </button>
+                            <span class="letter-year">2026</span>
+                            <div class="letter-content">
+                                <p>Meu amor, acho que você já deve imaginar que não sou a melhor pessoa do mundo com palavras, mas, às vezes, paro para pensar em como algumas pessoas entram na nossa vida e, sem percebermos, acabam tornando tudo um pouco mais especial. Você é, sem dúvidas, uma dessas pessoas.</p>
+
+                                <p>Queria começar desejando um feliz aniversário! Mais um ano da sua vida, mais um capítulo da sua história e mais uma oportunidade de agradecer a Deus pela pessoa incrível que você é. Você é a pessoa que eu mais AMO nessa resenha e a pessoa que eu quero que esteja ao meu lado pelo resto da minha vida.</p>
+
+                                <p>Você é uma pessoa incrível, linda, engraçada, maluca e, principalmente, cheia da graça de Deus.</p>
+
+                                <p>Gostaria de dizer que amo tudo em você: seu cabelo, seu sorriso, seu cheiro, seus abraços, suas orações, seu servir, seu amor a Deus, seu amor pela família, seu amor por mim e sua dedicação em tudo o que faz.</p>
+
+                                <p>Como a música <em>Sure Thing</em> (nossa música KKKKKKK) diz, tenho <strong>certeza absoluta</strong> de que é você e, por isso, escolhi você. Não sei o que o futuro reserva, mas sei que quero enfrentar tudo ao seu lado.</p>
+
+                                <p>Você foi a pessoa que mais me aproximou de Deus quando eu estava mais afastado. Foi a luz no fim do túnel inúmeras vezes, e espero conseguir fazer o mesmo por você, por mais difícil que seja.</p>
+
+                                <p>Uma das coisas que mais amo em você é o seu coração. A maneira como você consegue parar tudo o que está fazendo para ajudar alguém, mesmo quando tem suas próprias preocupações, é algo que admiro muito. E sabe o que é mais bonito? Mesmo quando você não consegue resolver um problema ou não sabe exatamente o que fazer, você simplesmente escuta, acolhe e abraça. Talvez você nem perceba, mas são essas pequenas atitudes que mostram o tamanho do seu coração e fazem com que eu te admire cada vez mais.</p>
+
+                                <p>Quando penso no nosso futuro, são tantas coisas que passam pela minha cabeça! Imagino nosso casamento, nossa casa, nossas conquistas, nossos sonhos sendo realizados e todas as dificuldades que ainda vamos enfrentar. Mas, acima de tudo, existe uma imagem que quero muito viver: nossa família reunida, indo à igreja, servindo a Deus e vivendo momentos que me lembram de como nossa história começou: em uma reunião dos acólitos e, depois, na minha investidura. É muito especial pensar que algo que começou ali pode se transformar em uma vida inteira ao seu lado. Não sei exatamente como será o caminho até lá, mas tenho muita vontade de percorrê-lo com você, sempre com Deus no centro de tudo.</p>
+
+                                <p>E quero que saiba que, da minha parte, pretendo sempre estar ao seu lado. Quero te ouvir quando precisar conversar, cuidar de você quando precisar de carinho, te apoiar nos seus sonhos, comemorar suas conquistas, te abraçar nos dias difíceis e, principalmente, orar por você e por nós. Não prometo ser perfeito, mas prometo me esforçar todos os dias para ser alguém que te faça bem e que caminhe ao seu lado.</p>
+
+                                <p>Por fim, quero que você saiba o quanto sou feliz por ter você na minha vida. Espero que nunca se esqueça do quanto é amada e do quanto sua existência torna a minha vida mais especial. Que Deus continue abençoando sua vida, guiando seus passos, realizando os desejos do seu coração e permitindo que você continue sendo essa menina incrível que tanto admiro.</p>
+
+                                <p>Feliz aniversário, minha princesa! Que esse seja apenas mais um de tantos aniversários que ainda vamos comemorar juntos. Quero estar presente em cada um deles, acompanhando seu crescimento, suas conquistas e todos os capítulos da sua história.</p>
+
+                                <p class="love-3000">Eu te amo <span class="love-highlight">mil milhões</span>, minha princesa. E, se pudesse escolher novamente, escolheria você todas as vezes. Até mesmo quando estiver sendo uma monstra desalmada KKKKKKKKKKKKK.</p>
+
+                                <p><strong>Com todo o meu amor,</strong></p>
+                            </div>
+                            <p class="letter-signature">Nardo que te ama muito. ❤️</p>
+                        </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </section>
@@ -207,25 +277,68 @@
         </div>
     </section>
 
-    <!-- SANTA TERESINHA -->
-    <section id="saint-therese" class="section section-paper therese-section">
+    <!-- SANTOS -->
+    <section id="saints" class="section section-paper saints-section">
         <div class="therese-petals" aria-hidden="true"></div>
         <div class="container">
-            <h2 class="section-title reveal">Santa Teresinha do Menino Jesus</h2>
-            <p class="section-subtitle reveal">Padroeira dos pequenos atos feitos com grande amor.</p>
+            <h2 class="section-title reveal">Nossos Amigos do Céu</h2>
+            <p class="section-subtitle reveal">Santos que caminham com a gente e inspiram o coração.</p>
             <div class="ornament reveal" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-2 3-4 4-4 7a4 4 0 008 0c0-3-2-4-4-7zm0 11v7"/></svg>
             </div>
 
-            <div class="therese-content">
-                <div class="therese-image reveal">
-                    <img src="images/teresinha.jpg" alt="Santa Teresinha" class="therese-img" loading="lazy">
-                </div>
-                <div class="therese-phrases">
-                    <div class="therese-card reveal"><p>"Minha vocação é o amor."</p></div>
-                    <div class="therese-card reveal"><p>"Quero passar meu céu fazendo o bem na terra."</p></div>
-                    <div class="therese-card reveal"><p>"A santidade consiste em pequenas coisas feitas com grande amor."</p></div>
-                </div>
+            <div class="saints-grid">
+                <!-- Santa Teresinha -->
+                <article class="saint-card reveal">
+                    <div class="saint-frame">
+                        <img src="images/teresinha.jpg" alt="Santa Teresinha do Menino Jesus" class="saint-img" loading="lazy">
+                        <span class="saint-halo" aria-hidden="true"></span>
+                    </div>
+                    <h3 class="saint-name">Santa Teresinha</h3>
+                    <p class="saint-title">do Menino Jesus</p>
+                    <blockquote class="saint-quote">"Minha vocação é o amor."</blockquote>
+                    <p class="saint-quote-sub">"A santidade consiste em pequenas coisas feitas com grande amor."</p>
+                    <span class="saint-emblem" aria-hidden="true">🌹</span>
+                </article>
+
+                <!-- Beato Carlos Acutis -->
+                <article class="saint-card reveal">
+                    <div class="saint-frame">
+                        <img src="images/carlos-acutis.jpg" alt="Beato Carlos Acutis" class="saint-img" loading="lazy">
+                        <span class="saint-halo" aria-hidden="true"></span>
+                    </div>
+                    <h3 class="saint-name">Carlos Acutis</h3>
+                    <p class="saint-title">o santo da internet</p>
+                    <blockquote class="saint-quote">"A Eucaristia é a minha estrada para o céu."</blockquote>
+                    <p class="saint-quote-sub">"Todos nascem originais, mas muitos morrem como fotocópias."</p>
+                    <span class="saint-emblem" aria-hidden="true">✝️</span>
+                </article>
+
+                <!-- São José -->
+                <article class="saint-card reveal">
+                    <div class="saint-frame">
+                        <img src="images/sao-jose.jpg" alt="São José com o Menino Jesus (Guido Reni)" class="saint-img" loading="lazy">
+                        <span class="saint-halo" aria-hidden="true"></span>
+                    </div>
+                    <h3 class="saint-name">São José</h3>
+                    <p class="saint-title">esposo de Maria</p>
+                    <blockquote class="saint-quote">"Ide a José e fazei tudo o que ele vos disser."</blockquote>
+                    <p class="saint-quote-sub">Protetor das famílias, modelo silencioso de fé e cuidado.</p>
+                    <span class="saint-emblem" aria-hidden="true">🌿</span>
+                </article>
+
+                <!-- Santa Teresa d'Ávila -->
+                <article class="saint-card reveal">
+                    <div class="saint-frame">
+                        <img src="images/teresa-avila.jpg" alt="Santa Teresa d'Ávila" class="saint-img" loading="lazy">
+                        <span class="saint-halo" aria-hidden="true"></span>
+                    </div>
+                    <h3 class="saint-name">Santa Teresa</h3>
+                    <p class="saint-title">d'Ávila</p>
+                    <blockquote class="saint-quote">"Nada te perturbe, nada te espante, só Deus basta."</blockquote>
+                    <p class="saint-quote-sub">"A oração é um trato de amizade com Aquele que sabemos nos ama."</p>
+                    <span class="saint-emblem" aria-hidden="true">🕊️</span>
+                </article>
             </div>
         </div>
     </section>
@@ -342,6 +455,13 @@
             <div class="closing-content reveal">
                 <h2 class="closing-title">Que a vida seja gentil com você,<br>assim como você é com todos ao seu redor.</h2>
                 <p class="closing-date">17 de dezembro</p>
+
+                <div class="closing-love">
+                    <p class="closing-love-line">Eu te amo</p>
+                    <p class="closing-love-big"><span class="love-highlight">mil milhões</span></p>
+                    <p class="closing-love-sub">— sim, igual Tony Stark, só que um pouquinho mais 🤍</p>
+                </div>
+
                 <p class="closing-signature">
                     Com todo o carinho,<br>
                     <strong>sempre com você</strong> <span class="heart-pulse">🤍</span>

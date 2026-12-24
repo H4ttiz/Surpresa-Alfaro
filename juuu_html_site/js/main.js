@@ -167,17 +167,12 @@
 // ============================================
 // ENVELOPE — open / unfold / close sequence
 // ============================================
-(function initEnvelope() {
-    const stage    = document.getElementById('letter-stage');
-    const envelope = document.getElementById('envelope');
-    const letter   = document.getElementById('letter-reveal');
-    const paper    = document.getElementById('letter-paper');
-    const closeBtn = document.getElementById('letter-close');
-    const burst    = envelope?.querySelector('.envelope-burst');
-    if (!envelope || !letter || !paper) return;
+(function initEnvelopes() {
+    const stages = document.querySelectorAll('.letter-stage');
+    if (!stages.length) return;
 
-    // Pre-populate little heart sparks for the burst
-    if (burst && !burst.children.length) {
+    const populateSparks = (burst) => {
+        if (!burst || burst.children.length) return;
         const SPARKS = 12;
         for (let i = 0; i < SPARKS; i++) {
             const s = document.createElement('span');
@@ -192,70 +187,71 @@
             s.style.animationDelay = `${0.1 + i * 0.02}s`;
             burst.appendChild(s);
         }
-    }
+    };
 
-    const sparks = () => {
-        if (!burst) return;
-        // retrigger CSS animation by toggling a class
-        burst.querySelectorAll('.spark').forEach(s => {
-            s.style.animation = 'none';
-            void s.offsetWidth;
-            s.style.animation = '';
+    stages.forEach(stage => {
+        const envelope = stage.querySelector('[data-envelope]');
+        const letter   = stage.querySelector('[data-letter-reveal]');
+        const closeBtn = stage.querySelector('[data-letter-close]');
+        const burst    = envelope?.querySelector('.envelope-burst');
+        if (!envelope || !letter) return;
+
+        populateSparks(burst);
+
+        const sparks = () => {
+            if (!burst) return;
+            burst.querySelectorAll('.spark').forEach(s => {
+                s.style.animation = 'none';
+                void s.offsetWidth;
+                s.style.animation = '';
+            });
+        };
+
+        let isAnimating = false;
+
+        const open = () => {
+            if (isAnimating || envelope.classList.contains('is-open')) return;
+            isAnimating = true;
+            envelope.classList.add('is-open');
+            envelope.setAttribute('aria-expanded', 'true');
+            stage.classList.add('is-open');
+            sparks();
+            setTimeout(() => {
+                letter.classList.add('is-open');
+                letter.setAttribute('aria-hidden', 'false');
+            }, 500);
+            setTimeout(() => { isAnimating = false; }, 2400);
+        };
+
+        const close = () => {
+            if (isAnimating || !envelope.classList.contains('is-open')) return;
+            isAnimating = true;
+            letter.classList.remove('is-open');
+            letter.setAttribute('aria-hidden', 'true');
+            setTimeout(() => {
+                envelope.classList.remove('is-open');
+                envelope.setAttribute('aria-expanded', 'false');
+                stage.classList.remove('is-open');
+            }, 650);
+            setTimeout(() => { isAnimating = false; }, 1500);
+        };
+
+        envelope.addEventListener('click', open);
+        envelope.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                open();
+            }
         });
-    };
-
-    let isAnimating = false;
-
-    const open = () => {
-        if (isAnimating || envelope.classList.contains('is-open')) return;
-        isAnimating = true;
-
-        envelope.classList.add('is-open');
-        envelope.setAttribute('aria-expanded', 'true');
-        stage?.classList.add('is-open');
-        sparks();
-
-        setTimeout(() => {
-            letter.classList.add('is-open');
-            letter.setAttribute('aria-hidden', 'false');
-        }, 500);
-
-        setTimeout(() => { isAnimating = false; }, 2400);
-    };
-
-    const close = () => {
-        if (isAnimating || !envelope.classList.contains('is-open')) return;
-        isAnimating = true;
-
-        letter.classList.remove('is-open');
-        letter.setAttribute('aria-hidden', 'true');
-
-        setTimeout(() => {
-            envelope.classList.remove('is-open');
-            envelope.setAttribute('aria-expanded', 'false');
-            stage?.classList.remove('is-open');
-        }, 650);
-
-        setTimeout(() => { isAnimating = false; }, 1500);
-    };
-
-    envelope.addEventListener('click', open);
-    envelope.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            open();
-        }
-    });
-
-    closeBtn?.addEventListener('click', (e) => {
-        e.stopPropagation();
-        close();
-    });
-
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && envelope.classList.contains('is-open')) {
+        closeBtn?.addEventListener('click', (e) => {
+            e.stopPropagation();
             close();
-        }
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && envelope.classList.contains('is-open')) {
+                close();
+            }
+        });
     });
 })();
 
