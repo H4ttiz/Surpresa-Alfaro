@@ -167,12 +167,23 @@
 // ============================================
 // ENVELOPE — open / unfold / close sequence
 // ============================================
-(function initEnvelopes() {
-    const stages = document.querySelectorAll('.letter-stage');
-    if (!stages.length) return;
+(function initLetters() {
+    const carousel = document.getElementById('envelope-carousel');
+    const track    = document.getElementById('env-track');
+    const prevBtn  = document.getElementById('env-prev');
+    const nextBtn  = document.getElementById('env-next');
+    const dots     = Array.from(document.querySelectorAll('.env-dot'));
+    const slides   = Array.from(document.querySelectorAll('.env-slide'));
+    const modal       = document.getElementById('letter-modal');
+    const modalClose  = document.getElementById('letter-modal-close');
+    const modalPapers = Array.from(document.querySelectorAll('.letter-modal-paper'));
+    const particles   = modal?.querySelector('.letter-modal-particles');
 
-    const populateSparks = (burst) => {
-        if (!burst || burst.children.length) return;
+    if (!carousel || !track || !slides.length || !modal) return;
+
+    // ---------- Populate burst sparks for each envelope ----------
+    document.querySelectorAll('.envelope-burst').forEach(burst => {
+        if (burst.children.length) return;
         const SPARKS = 12;
         for (let i = 0; i < SPARKS; i++) {
             const s = document.createElement('span');
@@ -187,71 +198,141 @@
             s.style.animationDelay = `${0.1 + i * 0.02}s`;
             burst.appendChild(s);
         }
+    });
+
+    // ---------- Envelope carousel ----------
+    let current = 0;
+    let startX = 0, dx = 0, dragging = false, pointerId = null;
+
+    const update = () => {
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('is-active', i === current));
+        if (prevBtn) prevBtn.disabled = current === 0;
+        if (nextBtn) nextBtn.disabled = current === slides.length - 1;
     };
 
-    stages.forEach(stage => {
-        const envelope = stage.querySelector('[data-envelope]');
-        const letter   = stage.querySelector('[data-letter-reveal]');
-        const closeBtn = stage.querySelector('[data-letter-close]');
-        const burst    = envelope?.querySelector('.envelope-burst');
-        if (!envelope || !letter) return;
+    const go = (idx) => {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        update();
+    };
 
-        populateSparks(burst);
+    prevBtn?.addEventListener('click', () => go(current - 1));
+    nextBtn?.addEventListener('click', () => go(current + 1));
+    dots.forEach(d => d.addEventListener('click', () => {
+        const idx = parseInt(d.dataset.idx, 10);
+        if (!isNaN(idx)) go(idx);
+    }));
 
-        const sparks = () => {
-            if (!burst) return;
-            burst.querySelectorAll('.spark').forEach(s => {
-                s.style.animation = 'none';
-                void s.offsetWidth;
-                s.style.animation = '';
-            });
-        };
+    track.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('.envelope')) return;
+        dragging = true;
+        pointerId = e.pointerId;
+        startX = e.clientX;
+        dx = 0;
+        try { track.setPointerCapture(pointerId); } catch (_) {}
+    });
+    track.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        dx = e.clientX - startX;
+    });
+    const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        try { track.releasePointerCapture(pointerId); } catch (_) {}
+        if (dx < -50) go(current + 1);
+        else if (dx > 50) go(current - 1);
+        dx = 0;
+    };
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
 
-        let isAnimating = false;
+    update();
 
-        const open = () => {
-            if (isAnimating || envelope.classList.contains('is-open')) return;
-            isAnimating = true;
-            envelope.classList.add('is-open');
-            envelope.setAttribute('aria-expanded', 'true');
-            stage.classList.add('is-open');
-            sparks();
-            setTimeout(() => {
-                letter.classList.add('is-open');
-                letter.setAttribute('aria-hidden', 'false');
-            }, 500);
-            setTimeout(() => { isAnimating = false; }, 2400);
-        };
+    // ---------- Modal particles ----------
+    const spawnModalParticles = () => {
+        if (!particles) return;
+        particles.innerHTML = '';
+        const COLORS = ['#E8B5B5', '#F5C8C8', '#C9A273', '#FFD6A5', '#FFFFFF'];
+        const SYMBOLS = ['♥', '♡', '✦', '✧'];
+        for (let i = 0; i < 22; i++) {
+            const h = document.createElement('span');
+            h.className = 'mp-heart';
+            h.textContent = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
+            h.style.left = `${Math.random() * 100}%`;
+            h.style.fontSize = `${10 + Math.random() * 14}px`;
+            h.style.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+            h.style.animationDuration = `${10 + Math.random() * 10}s`;
+            h.style.animationDelay = `${Math.random() * 10}s`;
+            particles.appendChild(h);
+        }
+    };
 
-        const close = () => {
-            if (isAnimating || !envelope.classList.contains('is-open')) return;
-            isAnimating = true;
-            letter.classList.remove('is-open');
-            letter.setAttribute('aria-hidden', 'true');
-            setTimeout(() => {
-                envelope.classList.remove('is-open');
-                envelope.setAttribute('aria-expanded', 'false');
-                stage.classList.remove('is-open');
-            }, 650);
-            setTimeout(() => { isAnimating = false; }, 1500);
-        };
+    // ---------- Modal open/close ----------
+    const retriggerSparks = (envelope) => {
+        const burst = envelope?.querySelector('.envelope-burst');
+        if (!burst) return;
+        burst.querySelectorAll('.spark').forEach(s => {
+            s.style.animation = 'none';
+            void s.offsetWidth;
+            s.style.animation = '';
+        });
+    };
 
-        envelope.addEventListener('click', open);
-        envelope.addEventListener('keydown', (e) => {
+    const openModal = (year, envelope) => {
+        if (modal.classList.contains('is-open')) return;
+
+        // envelope pop + sparks
+        envelope?.classList.add('is-open');
+        retriggerSparks(envelope);
+
+        // show correct paper
+        modalPapers.forEach(p => p.classList.toggle('is-visible', p.dataset.letter === year));
+
+        spawnModalParticles();
+
+        setTimeout(() => {
+            modal.classList.add('is-open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('letter-modal-open');
+        }, 420);
+    };
+
+    const closeModal = () => {
+        if (!modal.classList.contains('is-open')) return;
+        modal.classList.remove('is-open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('letter-modal-open');
+
+        setTimeout(() => {
+            modalPapers.forEach(p => p.classList.remove('is-visible'));
+            document.querySelectorAll('.envelope.is-open').forEach(e => e.classList.remove('is-open'));
+        }, 500);
+    };
+
+    document.querySelectorAll('[data-envelope-open]').forEach(env => {
+        const year = env.dataset.envelopeOpen;
+        env.addEventListener('click', () => openModal(year, env));
+        env.addEventListener('keydown', (e) => {
             if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
-                open();
+                openModal(year, env);
             }
         });
-        closeBtn?.addEventListener('click', (e) => {
-            e.stopPropagation();
-            close();
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && envelope.classList.contains('is-open')) {
-                close();
-            }
-        });
+    });
+
+    modalClose?.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.classList.contains('letter-modal-backdrop')) {
+            closeModal();
+        }
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal();
+        if (!modal.classList.contains('is-open')) {
+            // left/right arrows on the carousel section
+            if (e.target.closest('input, textarea')) return;
+            // No-op; carousel arrow keys optional
+        }
     });
 })();
 
